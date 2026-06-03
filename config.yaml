@@ -1,0 +1,34 @@
+corpus_dir: data/corpus
+persist_dir: chroma_db
+
+embeddings:
+  provider: local            # local | openai
+  model: BAAI/bge-small-en-v1.5
+
+chunking:
+  strategy: recursive        # fixed | recursive | semantic
+  chunk_size: 700
+  chunk_overlap: 100
+
+retrieval:
+  k: 6
+  candidates: 10             # pool size pulled before rerank/fusion
+  hybrid: true               # fuse dense (cosine) + BM25 (lexical) via RRF
+  rerank: false              # cross-encoder rerank (most accurate; ~1GB model,
+                             # adds CPU latency). Enable for a precision boost.
+  reranker_model: BAAI/bge-reranker-base
+  rerank_top_n: 6
+  min_similarity: 0.30       # semantic floor — top cosine below this → refusal
+  min_lexical_overlap: 0.5   # fraction of query content words that must appear
+                             # in retrieved chunks; below this → refusal.
+                             # This is the decisive out-of-scope signal.
+
+llm:
+  provider: local            # local | gemini | claude | openai | ollama
+  # local = chunk-level extraction: returns the top retrieved chunk verbatim
+  # (zero hallucination), reusing the BGE embedder already loaded for indexing.
+  # No API key, fully offline.
+  temperature: 0.1           # ignored for local provider
+
+eval:
+  gold_path: data/eval/gold_qa.jsonl

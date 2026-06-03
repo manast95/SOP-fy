@@ -1,0 +1,48 @@
+# Secrets — NEVER commit
+.env
+
+# Vector store (regenerate with `make index`)
+chroma_db/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Claude Code local settings (machine-specific permission allowlist)
+.claude/settings.local.json
+
+# HuggingFace model cache (large; downloaded on demand)
+models/
